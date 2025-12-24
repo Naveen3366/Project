@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add To Cart</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      .cart-container {
+        width: 80%;
+        margin: 40px auto;
+        font-family: Arial, sans-serif;
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .cart-item img {
+        width: 120px;
+        border-radius: 8px;
+      }
+
+      .item-details {
+        flex: 1;
+        padding: 0 20px;
+      }
+
+      .item-details h3 {
+        margin: 0;
+      }
+
+      .item-price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #007bff;
+      }
+
+      .quantity-box {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+      }
+
+      .qty-btn {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background: #007bff;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .qty {
+        margin: 0 10px;
+        font-size: 18px;
+      }
+
+      .remove-btn {
+        border: none;
+        padding: 10px 15px;
+        background: red;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .cart-summary {
+        background: #ffffff;
+        padding: 20px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+
+      .checkout-btn {
+        width: 100%;
+        padding: 12px;
+        background: #28a745;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 8px;
+        margin-top: 10px;
+      }
+      #carttext {
+        text-align: center;
+        margin-top: 300px;
+      }
+      #checkoutPage {
+        background-color: #28a745;
+        display: flex;
+      }
+    </style>
+  </head>
+
+
+  <body>
+
+    <h1 style="margin-top: 40px; margin-bottom: 35px;margin-left: 60px">Your Cart</h1>
+
+    <div id="checkoutPage">
+      <div class="cart-container" id="container"></div>
+      <div class="row">
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+
+          <p>Total Items: <span id="total-items">0</span></p>
+          <p>Total Price: <span id="total-price">Price</span></p>
+
+          <button class="checkout-btn">Proceed to Checkout</button>
+          <button class="checkout-btn"><a style="text-decoration: underline;color: white;" href="./index.html">Go to Home</a></button>
+        </div>
+      </div>
+    </div>
+
+
+    
+    <script>
+  
+      let addeditems = JSON.parse(localStorage.getItem("cart")) || [];
+
+      console.log(addeditems);
+
+
+
+      function cartItems() {
+
+        addeditems.length === 0
+
+          ? (document.getElementById("container").innerHTML = `<h1 id="carttext">There are no Items in your cart </h1>`)
+
+          : (document.getElementById("container").innerHTML = addeditems.map((value) => {
+
+                let { imgs, image, price, id, brand, name, quantity } = value; // destructuring
+
+                // ${} string literal
+
+                return `
+                
+                        <div class="cart-item">
+
+                              <img src="${image}" />
+
+                              <div class="item-details">
+                                <h3>${name}</h3>
+                                <p>Brand: ${brand}</p>
+                                <p class="item-price">₹${Number(price * quantity).toLocaleString("en-IN")}</p>
+
+                                <div class="quantity-box">
+                                  <button class="qty-btn minus" onclick="add('dec',${id})">-</button>
+                                  <span class="qty">${quantity}</span>
+                                  <button class="qty-btn plus" onclick="add('inc',${id})">+</button>
+                                </div>
+                              </div>
+
+                              <button class="remove-btn" onClick="removeItem(${id})">Remove</button>
+                        </div>  
+                     `;
+              })
+              .join(""));
+      }
+
+
+      function removeItem(id) {
+
+          addeditems = addeditems.filter((item) => item.id !== id);
+
+          localStorage.setItem("cart", JSON.stringify(addeditems));
+
+          cartItems();
+
+          totalCartItems();
+
+          if (addeditems.length === 0) {
+
+            document.getElementById("container").innerHTML = `<h1 id="carttext">There are no Items in your cart </h1>`;
+          }
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+
+        cartItems();
+
+      });
+
+
+
+      function add (type, id) {
+
+            let item = addeditems.find((d) => d.id === id);        
+
+            if (type === "inc") {
+
+              item.quantity +=  1;
+
+            } else if (type === "dec") {
+
+              if (item.quantity >1)
+
+              {
+                item.quantity -= 1;           
+              }  
+
+            }
+
+            localStorage.setItem("cart", JSON.stringify(addeditems));
+
+            cartItems();
+            totalCartItems()
+            console.log(type);
+      }
+
+                
+//         +=
+//         total=0;
+//         total += 5;
+//         total += 15;
+//         total = total + 5;
+
+
+  function totalCartItems() {  
+    
+
+         let totalItems = addeditems.reduce((sum,item)=>sum + item.quantity,0);
+          
+
+         let totalRupees = addeditems.reduce((sum,item)=>sum + item.price * item.quantity ,0);
+
+         console.log(totalItems);
+         
+         document.getElementById("total-items").innerHTML = totalItems;
+
+         document.getElementById("total-price").innerHTML = `₹${Number(totalRupees).toLocaleString("en-IN")}`;
+
+      }
+
+      totalCartItems();
+
+    </script>
+    <script src="./timeout.js"></script>
+  </body>
+</html>

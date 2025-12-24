@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration Form</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <div class="card shadow mt-5">
+            <div class="card-body">
+              <h3 class="text-center mb-4">Registration Form</h3>
+
+              <form id="form">
+                <!-- Name -->
+                <div class="mb-3">
+                  <label class="form-label">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    class="form-control"
+                    required
+                    pattern="[A-Za-z ]{8,}"
+                  />
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    required
+                  />
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    required
+                    pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}"
+                    title="Min 8 chars, uppercase, lowercase, number & special character"
+                    onkeyup="checkStrength()"
+                  />
+                  <small id="strength" class="fw-bold"></small>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="mb-3">
+                  <label class="form-label">Confirm Password</label>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    class="form-control"
+                    required
+                  />
+                </div>
+
+                <!-- DOB -->
+                <div class="mb-3">
+                  <label class="form-label">Date of Birth</label>
+                  <input type="date" id="dob" class="form-control" required />
+                </div>
+
+                <!-- Country -->
+                <div class="mb-3">
+                  <label class="form-label">Country</label>
+                  <select id="country" class="form-select" required>
+                    <option value="">Select Country</option>
+                    <option>India</option>
+                    <option>USA</option>
+                    <option>UK</option>
+                    <option>Canada</option>
+                  </select>
+                </div>
+
+                <!-- Mobile -->
+                <div class="mb-3">
+                  <label class="form-label">Mobile</label>
+                  <input
+                    type="tel"
+                    id="mobile"
+                    class="form-control"
+                    required
+                    pattern="[6-9][0-9]{9}"
+                  />
+                </div>
+
+                <div class="d-grid">
+                  <button class="btn btn-success">Register</button>
+                </div>
+
+                <p id="error" class="text-center mt-3 fw-bold"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+
+      const form = document.getElementById("form");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // prevent refresh
+
+        const user = {
+
+          name: document.getElementById("name").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value,
+          confirmPassword: document.getElementById("confirmPassword").value,
+          dob: document.getElementById("dob").value,
+          country: document.getElementById("country").value,
+          mobile: document.getElementById("mobile").value,
+
+        };
+
+        if (user.password !== user.confirmPassword) {
+          document.getElementById("error").innerText = "password do not match";
+          return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        console.log(users);
+
+        users.push(user);
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        document.getElementById("error").innerText = "Registeration successful";
+        document.getElementById("error").classList.add("text-success");
+
+        form.reset();
+      });
+
+
+      document.getElementById("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+        let dob = document.getElementById("dob").value;
+        let error = document.getElementById("error");
+
+        let birthDate = new Date(dob);
+        let today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+
+        if (age < 18) {
+          error.textContent = "You must be at least 18 years old";
+          error.className = "text-danger";
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          error.textContent = "Passwords do not match";
+          error.className = "text-danger";
+          return;
+        }
+
+        error.textContent = "Registration Successful!";
+        error.className = "text-success";
+        window.location.href = `./Loginform.html`;
+
+        return;
+      });
+
+
+      function checkStrength() {
+        let pwd = document.getElementById("password").value;
+        let strength = document.getElementById("strength");
+
+        if (pwd.length < 8) {
+          strength.textContent = "Weak";
+          strength.className = "text-danger";
+        } else if (
+          pwd.match(/[A-Z]/) &&
+          pwd.match(/[a-z]/) &&
+          pwd.match(/\d/) &&
+          pwd.match(/[@$!%*?&]/)
+        ) {
+          strength.textContent = "Strong";
+          strength.className = "text-success";
+        } else {
+          strength.textContent = "Medium";
+          strength.className = "text-warning";
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- Created By CodingNepal -->
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Online Shopping | Easy Buy</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous">
+    </script>
+
+</head>
+
+
+
+  <body>
+    <nav>
+      <div class="menu-icon">
+        <span class="fas fa-bars"></span>
+      </div>
+      <div class="logo">Naveen</div>
+      <div class="nav-items">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Feedback</a></li>
+        <li><a href="./cartItem.html">Products</a></li>
+      </div>
+      <div class="search-icon">
+        <span class="fas fa-search"></span>
+      </div>
+      <div class="cancel-icon">
+        <span class="fas fa-times"></span>
+      </div>
+
+      <form id="searchForm">
+        <input
+          type="search"
+          class="search-data"
+          placeholder="Search"
+          required
+        />
+        <button type="submit"> <i class="fa-solid fa-magnifying-glass"></i>  </button>       
+      </form>
+
+      <button class="cartItems" onclick="moveToCart()"><i class="fa-solid fa-cart-arrow-down"></i><Sup id="show">0</Sup></button>
+      <button type="button" class="btn btn-outline-danger" style="margin-left: 20px;" onclick="loginPage()">Logout</button>      
+    </nav>
+
+
+    <div>
+      <div
+        id="carouselExampleRide"
+        class="carousel slide"
+        data-bs-ride="true"
+        style="width: 100%; height: 450px"
+      >
+        <div class="carousel-inner">
+          <div class="carousel-item active" style="width: 100%; height: 450px">
+            <img
+              style="width: 100%; height: 100%; object-fit: cover"
+              src="https://cdn.wallpapersafari.com/96/24/6onBqS.jpg"
+              class="d-block w-100"
+              alt="..."
+            />
+          </div>
+          <div class="carousel-item" style="width: 100%; height: 450px">
+            <img
+              style="width: 100%; height: 100%; object-fit: cover"
+              src="https://getwallpapers.com/wallpaper/full/0/f/8/292170.jpg"
+              class="d-block w-100"
+              alt="..."
+            />
+          </div>
+          <div class="carousel-item" style="width: 100%; height: 450px">
+            <img
+              style="width: 100%; height: 100%;object-fit: cover"
+              src="https://images.unsplash.com/photo-1552083375-1447ce886485?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              class="d-block w-100"
+              alt="..."
+            />
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleRide" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next" type="button" data-bs-target="#carouselExampleRide" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+      <!-- <header class="space">Responsive Navbar with Search Box</header>
+      <div class="space text">using HTML CSS & JavaScript</div> -->
+    </div>
+
+    
+
+    <!--
+        Source - https://stackoverflow.com/q
+        Posted by teasu873, modified by community. See post 'Timeline' for change history
+        Retrieved 2025-11-27, License - CC BY-SA 4.0  -->
+    
+
+<div class="slider-container">
+  <button class="arrow left-arrow">◀</button>
+  <button class="arrow right-arrow">▶</button>
+
+  <div class="slider" id="slider">
+      <div class="item">
+        <img
+          src="./inner products/long nose plier.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/rust remover.webp"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/hammer.webp"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/measuring tape.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/allen key.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/wrench.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/connector clamp.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/self locking cable.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/wristrap.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/level.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/laser.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/jigsaw.webp"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/drill bit.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+      <div class="item">
+        <img
+          src="./inner products/Lbend.jpg"
+          height="100%"
+          width="100%"
+        />
+      </div>
+    </div>
+    
+</div>
+
+    
+<div class="container">
+
+      <div class="row" id="productItems">  
+       
+      </div>
+</div>
+
+
+
+<script>
+
+      const slider = document.getElementById("slider");
+
+      document.querySelector(".left-arrow").addEventListener("click", () => {
+        slider.scrollLeft -= 300; // move left
+      });
+
+      document.querySelector(".right-arrow").addEventListener("click", () => {
+        slider.scrollLeft += 300; // move right
+      });
+
+</script>
+
+
+
+    <script src="./index.js"></script>
+  </body>
+</html>
